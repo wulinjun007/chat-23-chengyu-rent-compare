@@ -1,0 +1,65 @@
+{
+ "fields": [
+  {
+   "name": "城市",
+   "type": "string",
+   "constraints": {
+    "required": true,
+    "enum": [
+     "成都",
+     "重庆"
+    ]
+   }
+  },
+  {
+   "name": "区域",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "小区",
+   "type": "string"
+  },
+  {
+   "name": "室数",
+   "type": "integer",
+   "constraints": {
+    "minimum": 0,
+    "maximum": 9
+   }
+  },
+  {
+   "name": "面积㎡",
+   "type": "number",
+   "constraints": {
+    "required": true,
+    "minimum": 1
+   }
+  },
+  {
+   "name": "挂牌月租",
+   "type": "integer",
+   "constraints": {
+    "required": true,
+    "minimum": 1
+   }
+  },
+  {
+   "name": "房源类型",
+   "type": "string",
+   "constraints": {
+    "enum": [
+     "个人",
+     "集中式",
+     "保租房"
+    ]
+   }
+  },
+  {
+   "name": "采集日期",
+   "type": "date"
+  }
+ ]
+}

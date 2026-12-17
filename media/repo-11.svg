@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" width="360" height="260" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif" role="img" aria-label="Project-OSRM/osrm-backend 评分卡">
+<rect width="360" height="260" fill="#f2efe6"/><path d="M0 8H360" stroke="#222" stroke-width="5"/><path d="M20 2v12M340 2v12" stroke="#c8372d" stroke-width="1.5"/><path d="M20 8H340" stroke="#c8372d" stroke-width="1"/>
+<text x="20" y="34" font-size="13" fill="#5a5650">#11 · 源码或文档可见</text>
+<text x="20" y="62" font-size="18" font-weight="700" fill="#222222">Project-OSRM/osrm-backend</text>
+<text x="20" y="92" font-size="13" fill="#222222">路网计算，可算房源到地铁或公司的步行、驾车时</text><text x="20" y="110" font-size="13" fill="#222222">间</text>
+<text x="20" y="162" font-size="12" fill="#5a5650">适配</text><rect x="90" y="150" width="200" height="14" fill="#dcd7cb"/><rect x="90" y="150" width="120" height="14" fill="#c8372d"/><text x="300" y="162" font-size="12" fill="#222222">24/40</text><text x="20" y="184" font-size="12" fill="#5a5650">协同</text><rect x="90" y="172" width="200" height="14" fill="#dcd7cb"/><rect x="90" y="172" width="106" height="14" fill="#c8372d"/><text x="300" y="184" font-size="12" fill="#222222">16/30</text><text x="20" y="206" font-size="12" fill="#5a5650">追踪恢复</text><rect x="90" y="194" width="200" height="14" fill="#dcd7cb"/><rect x="90" y="194" width="100" height="14" fill="#c8372d"/><text x="300" y="206" font-size="12" fill="#222222">10/20</text><text x="20" y="228" font-size="12" fill="#5a5650">维护许可</text><rect x="90" y="216" width="200" height="14" fill="#dcd7cb"/><rect x="90" y="216" width="200" height="14" fill="#c8372d"/><text x="300" y="228" font-size="12" fill="#222222">10/10</text>
+<text x="340" y="62" font-size="30" font-weight="700" text-anchor="end" fill="#c8372d">60</text>
+<text x="20" y="250" font-size="11" fill="#5a5650">BSD-2-Clause · 最新提交 c694f3e · 2026-12-17 15:41 上海时间</text>
+</svg>

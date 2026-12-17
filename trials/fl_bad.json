@@ -1,0 +1,172 @@
+{
+  "valid": false,
+  "stats": {
+    "tasks": 1,
+    "errors": 5,
+    "warnings": 0,
+    "seconds": 0.141
+  },
+  "warnings": [],
+  "errors": [],
+  "tasks": [
+    {
+      "name": "bad",
+      "type": "table",
+      "valid": false,
+      "place": "bad.csv",
+      "labels": [
+        "城市",
+        "区域",
+        "小区",
+        "室数",
+        "面积㎡",
+        "挂牌月租",
+        "房源类型",
+        "采集日期"
+      ],
+      "stats": {
+        "errors": 5,
+        "warnings": 0,
+        "seconds": 0.141,
+        "md5": "1a01127706fcb7737333f11aeed6a490",
+        "sha256": "0e6d683229a9d89c09f75ce97b8dd365e40085ad099d562410c0121f8a1b8b3e",
+        "bytes": 686,
+        "fields": 8,
+        "rows": 9
+      },
+      "warnings": [],
+      "errors": [
+        {
+          "type": "constraint-error",
+          "title": "Constraint Error",
+          "description": "A field value does not conform to a constraint.",
+          "message": "The cell \"\" in row at position \"10\" and field \"区域\" at position \"2\" does not conform to a constraint: constraint \"required\" is \"True\"",
+          "tags": [
+            "#table",
+            "#row",
+            "#cell"
+          ],
+          "note": "constraint \"required\" is \"True\"",
+          "cells": [
+            "成都",
+            "",
+            "示例错误行",
+            "1",
+            "0",
+            "-5",
+            "中介",
+            "2026-13-01"
+          ],
+          "rowNumber": 10,
+          "cell": "",
+          "fieldName": "区域",
+          "fieldNumber": 2
+        },
+        {
+          "type": "constraint-error",
+          "title": "Constraint Error",
+          "description": "A field value does not conform to a constraint.",
+          "message": "The cell \"0\" in row at position \"10\" and field \"面积㎡\" at position \"5\" does not conform to a constraint: constraint \"minimum\" is \"1\"",
+          "tags": [
+            "#table",
+            "#row",
+            "#cell"
+          ],
+          "note": "constraint \"minimum\" is \"1\"",
+          "cells": [
+            "成都",
+            "",
+            "示例错误行",
+            "1",
+            "0",
+            "-5",
+            "中介",
+            "2026-13-01"
+          ],
+          "rowNumber": 10,
+          "cell": "0",
+          "fieldName": "面积㎡",
+          "fieldNumber": 5
+        },
+        {
+          "type": "constraint-error",
+          "title": "Constraint Error",
+          "description": "A field value does not conform to a constraint.",
+          "message": "The cell \"-5\" in row at position \"10\" and field \"挂牌月租\" at position \"6\" does not conform to a constraint: constraint \"minimum\" is \"1\"",
+          "tags": [
+            "#table",
+            "#row",
+            "#cell"
+          ],
+          "note": "constraint \"minimum\" is \"1\"",
+          "cells": [
+            "成都",
+            "",
+            "示例错误行",
+            "1",
+            "0",
+            "-5",
+            "中介",
+            "2026-13-01"
+          ],
+          "rowNumber": 10,
+          "cell": "-5",
+          "fieldName": "挂牌月租",
+          "fieldNumber": 6
+        },
+        {
+          "type": "constraint-error",
+          "title": "Constraint Error",
+          "description": "A field value does not conform to a constraint.",
+          "message": "The cell \"中介\" in row at position \"10\" and field \"房源类型\" at position \"7\" does not conform to a constraint: constraint \"enum\" is \"['个人', '集中式', '保租房']\"",
+          "tags": [
+            "#table",
+            "#row",
+            "#cell"
+          ],
+          "note": "constraint \"enum\" is \"['个人', '集中式', '保租房']\"",
+          "cells": [
+            "成都",
+            "",
+            "示例错误行",
+            "1",
+            "0",
+            "-5",
+            "中介",
+            "2026-13-01"
+          ],
+          "rowNumber": 10,
+          "cell": "中介",
+          "fieldName": "房源类型",
+          "fieldNumber": 7
+        },
+        {
+          "type": "type-error",
+          "title": "Type Error",
+          "description": "The value does not match the schema type and format for this field.",
+          "message": "Type error in the cell \"2026-13-01\" in row \"10\" and field \"采集日期\" at position \"8\": type is \"date/default\"",
+          "tags": [
+            "#table",
+            "#row",
+            "#cell"
+          ],
+          "note": "type is \"date/default\"",
+          "cells": [
+            "成都",
+            "",
+            "示例错误行",
+            "1",
+            "0",
+            "-5",
+            "中介",
+            "2026-13-01"
+          ],
+          "rowNumber": 10,
+          "cell": "2026-13-01",
+          "fieldName": "采集日期",
+          "fieldNumber": 8
+        }
+      ]
+    }
+  ]
+}

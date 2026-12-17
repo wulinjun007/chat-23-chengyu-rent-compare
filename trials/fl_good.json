@@ -1,0 +1,41 @@
+{
+  "valid": true,
+  "stats": {
+    "tasks": 1,
+    "errors": 0,
+    "warnings": 0,
+    "seconds": 0.132
+  },
+  "warnings": [],
+  "errors": [],
+  "tasks": [
+    {
+      "name": "sample",
+      "type": "table",
+      "valid": true,
+      "place": "sample.csv",
+      "labels": [
+        "城市",
+        "区域",
+        "小区",
+        "室数",
+        "面积㎡",
+        "挂牌月租",
+        "房源类型",
+        "采集日期"
+      ],
+      "stats": {
+        "errors": 0,
+        "warnings": 0,
+        "seconds": 0.132,
+        "md5": "2a9eb7d5c33e5b198eff789f6d385916",
+        "sha256": "2ec29654358dc6139a8915a1df43f5c7f53a988b501cc851ce874a2f311f9de4",
+        "bytes": 637,
+        "fields": 8,
+        "rows": 8
+      },
+      "warnings": [],
+      "errors": []
+    }
+  ]
+}

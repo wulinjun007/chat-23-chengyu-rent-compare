@@ -1,0 +1,27 @@
+{
+ "tool": "accessibility-checker 4.0.36",
+ "counts": {
+  "ignored": 0,
+  "elements": 45,
+  "elementsViolation": 0,
+  "elementsViolationReview": 30,
+  "violation": 0,
+  "potentialviolation": 31,
+  "recommendation": 15,
+  "potentialrecommendation": 8,
+  "manual": 2,
+  "pass": 4545
+ },
+ "potentialByRule": {
+  "style_color_misuse": 1,
+  "style_viewport_resizable": 1,
+  "text_block_heading": 2,
+  "style_focus_visible": 25,
+  "input_label_visible": 1,
+  "text_sensory_misuse": 1
+ },
+ "round0": {
+  "violation": 10,
+  "rule": "table_headers_related"
+ }
+}

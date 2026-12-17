@@ -1,0 +1,30 @@
+export default async function (page) {
+  const log = []; let pass = 0, fail = 0;
+  const ok = (n, c) => { if (c) { pass++; log.push("ok - " + n); } else { fail++; log.push("FAIL - " + n); } };
+  ok("初始为空并提示", (await page.isVisible("#empty")) && (await page.$$eval("#rows tr", l => l.length)) === 0);
+  await page.click("#sample"); ok("载入示例 8 套", (await page.$$eval("#rows tr", l => l.length)) === 8 && (await page.textContent("#cnt")) === "8 套");
+  const t2 = await page.textContent("#rows tr:nth-child(3)"); ok("示例 C 偏高 +39.5%", t2.includes("+39.5%"));
+  ok("示例 H 出现成都租住标准提示", (await page.textContent("#rows tr:nth-child(8)")).includes("每间 2 人"));
+  ok("估算成交按个人 2.65%：2000 → 1947", (await page.textContent("#rows tr:nth-child(1)")).includes("1947"));
+  await page.fill("#d1", "6"); ok("改让价 6%：2000 → 1880", (await page.textContent("#rows tr:nth-child(1)")).includes("1880"));
+  await page.fill("#d1", "2.65");
+  await page.fill("#r1", "45"); ok("面积差放宽到 45%：公寓 D 有同类", !(await page.textContent("#rows tr:nth-child(4)")).includes("同类 0 套"));
+  await page.fill("#r1", "20");
+  await page.fill("#form [name=area]", "渝中"); await page.selectOption("#form [name=city]", "重庆"); await page.fill("#form [name=sqm]", "50"); await page.fill("#form [name=rent]", "-3");
+  await page.click("#form button[type=submit]"); ok("负租金被表单拦下，不加入", !(await page.$eval("#form [name=rent]", e => e.checkValidity())) && (await page.$$eval("#rows tr", l => l.length)) === 8);
+  await page.fill("#form [name=rent]", "1600"); await page.click("#form button[type=submit]"); ok("合法房源加入，变 9 套", (await page.$$eval("#rows tr", l => l.length)) === 9);
+  await page.click('#rows tr:nth-child(1) button[data-act="check"]'); ok("打开核验清单 13 项", (await page.$$eval("#chk .ck", l => l.length)) === 13);
+  await page.click('#chk button[data-i="0"][data-v="ok"]'); await page.click('#chk button[data-i="1"][data-v="bad"]');
+  ok("核验计数 1/13 和 1 问题", (await page.textContent("#rows tr:nth-child(1)")).includes("1/13") && (await page.textContent("#rows tr:nth-child(1)")).includes("1 问题"));
+  const h = await page.$eval(".seg button", b => b.getBoundingClientRect().height); ok("核验按钮高度≥44px", h >= 44);
+  ok("按钮 aria-pressed 同步", (await page.getAttribute('#chk button[data-i="1"][data-v="bad"]', "aria-pressed")) === "true");
+  const [dl] = await Promise.all([page.waitForEvent("download"), page.click("#exp")]);
+  const fs = await import("node:fs"); const csv = fs.readFileSync(await dl.path(), "utf8");
+  ok("CSV 导出含表头和 9 行", csv.trim().split("\n").length === 10 && csv.includes("估算成交月租"));
+  await page.reload(); ok("刷新后本机数据和核验仍在", (await page.$$eval("#rows tr", l => l.length)) === 9 && (await page.textContent("#rows tr:nth-child(1)")).includes("1/13"));
+  await page.click('#rows tr:nth-child(9) button[data-act="del"]'); ok("删除一套", (await page.$$eval("#rows tr", l => l.length)) === 8);
+  await page.click("#clear"); ok("清空", (await page.isVisible("#empty")) && (await page.$$eval("#rows tr", l => l.length)) === 0);
+  await page.fill("#impText", csv); await page.click("#impBtn"); ok("把导出的 CSV 再导入，9 套回来", (await page.textContent("#impMsg")).includes("9") && (await page.$$eval("#rows tr", l => l.length)) === 9);
+  ok("基准列表标出已核对条目", (await page.$$eval("#bench small.v", l => l.length)) >= 2);
+  return { pass, fail, log };
+}

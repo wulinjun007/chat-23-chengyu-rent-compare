@@ -1,0 +1,30 @@
+// node tests/core.test.js
+const assert = require("assert"), fs = require("fs"), path = require("path");
+const C = require("../lib/rent-core.js");
+let pass = 0, fail = 0; const t = (n, f) => { try { f(); pass++; console.log("ok -", n); } catch (e) { fail++; console.log("FAIL -", n, e.message); } };
+const sample = C.parseCSV(fs.readFileSync(path.join(__dirname, "../trials/sample.csv"), "utf8")).map((o, i) => Object.assign(o, { id: "s" + i }));
+t("示例 CSV 解析出 8 套", () => assert.strictEqual(sample.length, 8));
+t("单价 = 月租 / 面积，保留 2 位", () => { assert.strictEqual(C.unitPrice({ sqm: 42, rent: 2000 }), 47.62); assert.strictEqual(C.unitPrice({ sqm: 0, rent: 2000 }), null); assert.strictEqual(C.unitPrice({ sqm: "", rent: 2000 }), null); });
+t("克而瑞复算：2398.01 → 2334.58，让价 2.65%", () => { const d = (2398.01 - 2334.58) / 2398.01 * 100; assert.strictEqual(Math.round(d * 100) / 100, 2.65); assert.strictEqual(C.DISCOUNT["个人"].def, 2.65); });
+t("对话默认 6% 比报告成交价低约 81 元", () => assert.strictEqual(Math.round(2334.58 - Math.round(2398 * 0.94)), 81));
+t("估算成交按类型：个人 2.65%、集中式 7.5%、保租房 0", () => { assert.strictEqual(C.dealRent({ rent: 2000, type: "个人" }), 1947); assert.strictEqual(C.dealRent({ rent: 2000, type: "集中式" }), 1850); assert.strictEqual(C.dealRent({ rent: 2000, type: "保租房" }), 2000); });
+t("让价可覆盖", () => assert.strictEqual(C.dealRent({ rent: 2000, type: "个人" }, { "个人": 6 }), 1880));
+t("中位数：奇数、偶数、空", () => { assert.strictEqual(C.median([3, 1, 2]), 2); assert.strictEqual(C.median([1, 2, 3, 4]), 2.5); assert.strictEqual(C.median([]), null); });
+sample[7].people = 3; sample[4].people = 3;
+const res = C.analyze(sample, { today: "2026-12-17" });
+t("与 DuckDB 独立复算逐套一致（单价、同类数、中位）", () => {
+  const dk = JSON.parse(fs.readFileSync(path.join(__dirname, "../trials/duckdb_out.json"), "utf8")).rows;
+  dk.forEach((r, i) => { assert.strictEqual(res[i].unit, r.unit, "unit " + i); assert.strictEqual(res[i].peers, r.peers, "peers " + i); assert.strictEqual(res[i].median, r.median, "median " + i); });
+});
+t("面积差 25% 不算同类（示例公寓 D）", () => assert.strictEqual(res[3].peers, 0));
+t("偏高超过 15% 提示（示例 C +39.5%）", () => { assert.strictEqual(res[2].dev, 39.5); assert.ok(res[2].flags.some(f => f.includes("高 39.5%"))); });
+t("偏低提示先核实房况（示例 G）", () => assert.ok(res[6].flags.some(f => f.includes("先核实房况"))));
+t("超过 30 天标过期（示例 C 采集于 2026-11-02）", () => assert.ok(res[2].flags.some(f => f.includes("45 天"))));
+t("成都租住标准：12㎡ 住 3 人 → 两条提示", () => { const f = res[7].flags.join(); assert.ok(f.includes("每间 2 人")); assert.ok(f.includes("4.5㎡")); });
+t("重庆房源不套用成都标准", () => assert.ok(!res[4].flags.join().includes("4.5㎡")));
+t("区域基准偏离：高新中值 45.3", () => assert.strictEqual(res[0].benchDev, Math.round((47.62 - 45.3) / 45.3 * 1000) / 10));
+t("基准中已核对的只有集中式 60.07", () => assert.deepStrictEqual(C.BENCH.filter(b => b.verified).map(b => b.lo), [60.07]));
+t("核验清单 13 项，含成都新规", () => { assert.strictEqual(C.CHECKS.length, 13); assert.ok(C.CHECKS[12][1].includes("4.5")); });
+t("CSV 往返：导出再导入字段不丢，逗号引号转义", () => { const l = [Object.assign({}, sample[0], { estate: '小区"甲",东门' })]; const csv = C.toCSV(l, C.analyze(l, { today: "2026-12-17" })); const back = C.parseCSV(csv); assert.strictEqual(back[0].estate, '小区"甲",东门'); assert.strictEqual(back[0].rent, "2000"); });
+t("参数可改：面积差放宽到 45% 后 D 有同类（按本套面积算差值）", () => { assert.strictEqual(C.analyze(sample, { today: "2026-12-17", rule: { sameAreaPct: 30 } })[3].peers, 0); assert.ok(C.analyze(sample, { today: "2026-12-17", rule: { sameAreaPct: 45 } })[3].peers >= 1); });
+console.log("\n" + pass + " passed, " + fail + " failed"); process.exit(fail ? 1 : 0);
